@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <!-- 確保在手機、iPad 與電腦上有極致流暢且不被自動縮放的 viewport 設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Name Shaman: Picturing Myself</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 保留新野獸主義風格與捲軸美化 -->
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      /* 經典點狀背景（Dot Grid Background） */
+      background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent; /* 移除行動裝置觸控高亮 */
+    }
+    /* Neobrutalism 新野獸主義風格定義 */
+    .neo-border {
+      border: 3px solid #1e293b;
+    }
+    .neo-shadow {
+      box-shadow: 6px 6px 0px #1e293b;
+    }
+    .neo-shadow-sm {
+      box-shadow: 4px 4px 0px #1e293b;
+    }
+    .neo-shadow-purple {
+      box-shadow: 6px 6px 0px #a855f7;
+    }
+    .neo-shadow-green {
+      box-shadow: 4px 4px 0px #10b981;
+    }
+    .neo-button-hover {
+      transition: all 0.15s ease;
+    }
+    .neo-button-hover:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #1e293b;
+    }
+    /* 避免 iPad 與手機雙擊縮放造成文字被意外選取 */
+    button, .style-card, .idea-btn {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    /* 美化捲軸 */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-left: 3px solid #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a855f7;
+      border: 3px solid #1e293b;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between overflow-x-hidden">
+
+  <!-- 內置新野獸主義風格通知 Banner (替代傳統 alert 以提升跨裝置體驗) -->
+  <div id="custom-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md bg-rose-100 text-slate-900 px-4 py-3 rounded-xl neo-border neo-shadow-sm flex items-center justify-between gap-3 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2">
+      <span id="toast-icon" class="text-xl">⚠️</span>
+      <p id="toast-message" class="text-sm font-black tracking-wide"></p>
+    </div>
+    <button onclick="hideToast()" class="text-xs bg-white border border-slate-800 rounded px-1.5 py-0.5 font-bold hover:bg-slate-100">✕</button>
+  </div>
+
+  <!-- MAIN CONTAINER (相容手機、iPad、PC) -->
+  <main class="container mx-auto px-4 py-8 max-w-6xl flex-grow flex items-center justify-center">
+    
+    <!-- PAGE 1: CHINESE DESCRIPTION & LIVE TRANSLATION -->
+    <div id="page-1" class="w-full">
+      <!-- Title Area -->
+      <div class="text-center mb-8">
+        <div class="inline-block bg-white neo-border neo-shadow px-6 py-3 rounded-2xl mb-4 relative max-w-full">
+          <p class="text-sm font-bold text-slate-600 mb-1">"Your words, your true image..."</p>
+          <p class="text-xs text-slate-400">「你的話語，即是你的真實投影...」</p>
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[12px] border-t-[#1e293b]"></div>
+          <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[10px] border-t-white"></div>
+        </div>
+        
+        <h1 class="text-3xl md:text-4xl font-black text-purple-600 italic tracking-wider mt-2">
+          NAME SHAMAN: PICTURING MYSELF
+        </h1>
+        <p class="text-slate-500 font-extrabold tracking-widest text-[10px] uppercase mt-1">
+          - PAGE 1: CHINESE DESCRIPTION & TRANSLATION -
+        </p>
+      </div>
+
+      <!-- Input Form Card -->
+      <div class="bg-white neo-border neo-shadow rounded-3xl p-6 md:p-8 max-w-2xl mx-auto space-y-6">
+        
+        <!-- Name Input Area -->
+        <div class="space-y-2">
+          <label class="block text-sm font-black text-slate-700">✍️ STEP 1: ENTER YOUR ENGLISH NAME / 你的英文名字：</label>
+          <input type="text" id="student-name" placeholder="e.g., Lucy" class="w-full px-4 py-3 text-center text-base md:text-lg font-black rounded-xl border-2 border-slate-800 focus:outline-none focus:ring-4 focus:ring-purple-200 uppercase tracking-widest bg-purple-50">
+        </div>
+
+        <!-- Chinese Self-Description -->
+        <div class="space-y-2">
+          <label class="block text-sm font-black text-slate-700">✍️ STEP 2: DESCRIBE YOURSELF IN CHINESE / 用中文描述自己的外貌風格：</label>
+          
+          <div class="bg-slate-50 border border-slate-300 p-3.5 rounded-xl text-xs text-slate-500 space-y-1 leading-relaxed">
+            <span class="font-extrabold text-purple-600 block">💡 寫作靈魂鷹架 (Scaffolding Ideas)：</span>
+            <p>你可以這樣寫：「我留著短黑髮，帶著大眼鏡，穿著藍色的衛衣。面帶微笑，我的周圍環繞著金色的光芒。」</p>
+            <p class="text-rose-500 font-bold mt-1 flex items-center gap-1">
+              <span>⚠️</span> <span>注意：請避免使用敏感或不雅字眼，以免 AI 拒絕為您魔法生成。</span>
+            </p>
+          </div>
+
+          <textarea id="chinese-desc" rows="4" placeholder="在這裡打上對你外貌、神情、衣服與氣場的中文描述..." class="w-full p-4 text-base rounded-xl border-2 border-slate-800 focus:outline-none focus:ring-4 focus:ring-purple-200 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Trigger Translation Button -->
+        <button onclick="translateChineseToEnglish()" id="translate-btn" class="w-full bg-[#a855f7] hover:bg-[#9333ea] text-white font-black py-4 rounded-xl neo-border neo-shadow-sm neo-button-hover flex items-center justify-center gap-2 cursor-pointer">
+          🔮 TRANSLATE & UNLOCK SPELL / 轉化為英文靈魂密碼
+        </button>
+
+        <!-- Translation Spinner -->
+        <div id="translate-loading" class="hidden text-center py-2">
+          <span class="inline-block animate-spin text-lg mr-2">🌀</span>
+          <span class="text-xs font-bold text-purple-700">AI 尋真師正在為你將中文轉化為英文生圖密碼...</span>
+        </div>
+
+        <!-- Translated Output Area (Hidden by default) -->
+        <div id="translation-result-block" class="hidden bg-emerald-50 border-2 border-emerald-600 rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-center border-b border-emerald-200 pb-1.5">
+            <span class="text-xs font-black text-emerald-800 uppercase tracking-wider">🌟 English Translation / 英文轉化結果：</span>
+            <span class="text-[10px] bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-black">Success</span>
+          </div>
+          <p id="english-desc-output" class="text-sm font-mono text-slate-700 leading-relaxed italic"></p>
+        </div>
+
+        <!-- Next Page Button -->
+        <div id="nav-to-page-2-block" class="hidden pt-2">
+          <button onclick="goToPage2()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-4 rounded-xl neo-border neo-shadow-sm neo-button-hover flex items-center justify-center gap-2 cursor-pointer">
+            Proceed to Step 2: Add Idea Options / 前往第二步：附加魔幻點子 👉
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- PAGE 2: COMPLETE PROMPT & OPTION IDEAS -->
+    <div id="page-2" class="w-full hidden">
+      <!-- Top Steps Indicator -->
+      <div class="flex justify-between items-center mb-6 max-w-lg mx-auto">
+        <button onclick="backToPage1()" class="flex items-center gap-2 bg-white text-slate-600 px-4 py-1.5 rounded-full border border-slate-300 text-xs font-bold hover:bg-slate-50 transition-all cursor-pointer">
+          👈 Back / 修改中文描述
+        </button>
+        <div class="h-0.5 bg-purple-300 flex-grow mx-3 border-t-2 border-dashed border-purple-400"></div>
+        <div class="flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full neo-border text-xs font-black">
+          <span>2</span> Prompt & Ideas / 附加魔幻點子
+        </div>
+      </div>
+
+      <h2 class="text-2xl md:text-3xl font-black text-center mb-6">Upgrade Your Spirit Spell <span class="text-purple-600">附加魔法點子</span></h2>
+
+      <!-- 網格佈局：寬螢幕自動轉為 8:4 雙欄對齊，右邊草稿板固定跟隨 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Options Categories (佔 8 欄) -->
+        <div class="md:col-span-8 bg-white neo-border neo-shadow rounded-2xl p-6 space-y-6">
+          
+          <!-- 1. 選擇繪圖風格 -->
+          <div>
+            <h3 class="text-sm font-black text-slate-700 mb-2 flex items-center gap-1.5">
+              <span class="text-amber-500">🌟</span> Choose Art Style / 選擇繪圖風格 :
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="style-selector">
+              <button onclick="selectStyle('pixel')" id="style-pixel" class="style-card text-center p-3 rounded-lg border-2 border-slate-800 bg-purple-50 font-black text-xs cursor-pointer">👾 Pixel Art</button>
+              <button onclick="selectStyle('anime')" id="style-anime" class="style-card text-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 font-black text-xs cursor-pointer">✨ Anime</button>
+              <button onclick="selectStyle('chibi')" id="style-chibi" class="style-card text-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 font-black text-xs cursor-pointer">🧸 3D Chibi</button>
+              <button onclick="selectStyle('watercolor')" id="style-watercolor" class="style-card text-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 font-black text-xs cursor-pointer">🎨 Watercolor</button>
+            </div>
+          </div>
+
+          <!-- 2. 召喚一隻靈魂守護萌寵 -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-black text-slate-700 flex items-center gap-1.5">
+              <span>🧸</span> Add a Spirit Companion / 召喚一隻靈魂守護萌寵 :
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button id="idea-companion-owl" onclick="toggleButtonOption('companion', 'with a tiny cute owl floating next to them', '身邊浮現一隻迷你可愛的守護貓頭鷹', 'idea-companion-owl')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Owl / 守護貓頭鷹</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">with a tiny cute owl floating next to them</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">身邊浮現一隻迷你可愛的守護貓頭鷹</span>
+              </button>
+              <button id="idea-companion-dragon" onclick="toggleButtonOption('companion', 'with a playful miniature blue dragon on their shoulder', '肩膀站著一隻調皮的小藍龍', 'idea-companion-dragon')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Blue Dragon / 肩上小藍龍</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">with a playful miniature blue dragon on their shoulder</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">肩膀站著一隻調皮的小藍龍</span>
+              </button>
+              <button id="idea-companion-fox" onclick="toggleButtonOption('companion', 'with a sleek holographic mechanical fox beside them', '身旁有一隻帥氣的科幻全息機械狐狸', 'idea-companion-fox')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Cyber Fox / 全息機械狐</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">with a sleek holographic mechanical fox beside them</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">身旁有一隻帥氣的科幻全息機械狐狸</span>
+              </button>
+            </div>
+            <!-- 自訂輸入框 -->
+            <input type="text" id="custom-companion" oninput="handleCustomInput('companion', this.value)" placeholder="Or write your own companion... / 或打字輸入自訂守護獸 (中英皆可)" class="w-full px-4 py-3 text-sm rounded-xl border-2 border-slate-800 focus:outline-none focus:ring-4 focus:ring-purple-200 bg-white">
+          </div>
+
+          <!-- 3. 附加手持神級道具 -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-black text-slate-700 flex items-center gap-1.5">
+              <span>🔮</span> Add a Magic Accessory / 附加手持神級道具 :
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button id="idea-accessory-tome" onclick="toggleButtonOption('accessory', 'holding a glowing ancient magic tome', '手中抱著一本發光的古老魔法書', 'idea-accessory-tome')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Magic Tome / 發光魔法書</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">holding a glowing ancient magic tome</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">手中抱著一本發光的古老魔法書</span>
+              </button>
+              <button id="idea-accessory-staff" onclick="toggleButtonOption('accessory', 'holding a sparkling celestial staff', '手持一把閃耀星光的天體權杖', 'idea-accessory-staff')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Celestial Staff / 星光權杖</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">holding a sparkling celestial staff</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">手持一把閃耀星光的天體權杖</span>
+              </button>
+              <button id="idea-accessory-compass" onclick="toggleButtonOption('accessory', 'holding a holographic glowing compass', '手裡拿著指南針般的科幻指南羅盤', 'idea-accessory-compass')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Cyber Compass / 科幻全息羅盤</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">holding a holographic glowing compass</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">手裡拿著指南針般的科幻指南羅盤</span>
+              </button>
+            </div>
+            <!-- 自訂輸入框 -->
+            <input type="text" id="custom-accessory" oninput="handleCustomInput('accessory', this.value)" placeholder="Or write your own accessory... / 或打字輸入自訂手持道具 (中英皆可)" class="w-full px-4 py-3 text-sm rounded-xl border-2 border-slate-800 focus:outline-none focus:ring-4 focus:ring-purple-200 bg-white">
+          </div>
+
+          <!-- 4. 施放周圍魔法氣場與星光 -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-black text-slate-700 flex items-center gap-1.5">
+              <span>✨</span> Add Spell Effects / 施放周圍魔法氣場與星光 :
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button id="idea-effect-fog" onclick="toggleButtonOption('effect', 'surrounded by swirling purple mystic fog', '四周環繞著旋轉的神秘紫色霧氣', 'idea-effect-fog')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Mystic Fog / 神秘紫霧</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">surrounded by swirling purple mystic fog</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">四周環繞著旋轉的神秘紫色霧氣</span>
+              </button>
+              <button id="idea-effect-sparkles" onclick="toggleButtonOption('effect', 'surrounded by warm glowing golden particles', '周圍環繞著溫暖閃耀的金色光斑', 'idea-effect-sparkles')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Golden Sparkles / 金色光斑</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">surrounded by warm glowing golden particles</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">周圍環繞著溫暖閃耀的金色光斑</span>
+              </button>
+              <button id="idea-effect-runes" onclick="toggleButtonOption('effect', 'surrounded by floating glowing magic runes', '周圍浮現發光的古代魔法符文', 'idea-effect-runes')" class="idea-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white text-left text-xs space-y-1 transition-all cursor-pointer">
+                <span class="font-extrabold text-purple-600 block">Magic Runes / 發光魔法符文</span>
+                <span class="text-[10px] text-slate-500 block font-mono leading-tight">surrounded by floating glowing magic runes</span>
+                <span class="text-[9px] text-slate-400 block leading-tight">周圍浮現發光的古代魔法符文</span>
+              </button>
+            </div>
+            <!-- 自訂輸入框 -->
+            <input type="text" id="custom-effect" oninput="handleCustomInput('effect', this.value)" placeholder="Or write your own effect... / 或打字輸入自訂魔幻氣場與光芒 (中英皆可)" class="w-full px-4 py-3 text-sm rounded-xl border-2 border-slate-800 focus:outline-none focus:ring-4 focus:ring-purple-200 bg-white">
+          </div>
+
+        </div>
+
+        <!-- Right Column: Compiled Draft (佔 4 欄, 桌機端會固定吸頂) -->
+        <div class="md:col-span-4 space-y-4 md:sticky md:top-6">
+          <div class="bg-[#fefdf5] neo-border neo-shadow-purple rounded-3xl p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b-2 border-slate-800 pb-2">
+              <span class="text-xl">📜</span>
+              <h3 class="font-black text-slate-800 text-lg">Compiled Draft / 當前咒語草稿</h3>
+            </div>
+
+            <!-- Box 1 -->
+            <div class="space-y-1">
+              <h4 class="text-xs font-black text-slate-400 uppercase tracking-wider">1. YOUR BASE TRANSLATION:</h4>
+              <div class="bg-white rounded-xl p-3 border-2 border-slate-800 font-mono text-xs text-slate-700 leading-relaxed min-h-[50px] break-words" id="draft-base-translation">
+                No base translation yet. Go back to step 1.
+              </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="space-y-1">
+              <h4 class="text-xs font-black text-slate-400 uppercase tracking-wider">2. ADDED MAGIC IDEAS (ENGLISH):</h4>
+              <div class="bg-white rounded-xl p-3 border-2 border-slate-800 font-mono text-xs text-slate-700 leading-relaxed min-h-[50px] break-words" id="draft-magic-english">
+                No added companion, accessory or effect yet.
+              </div>
+            </div>
+
+            <!-- Box 3 -->
+            <div class="space-y-1">
+              <h4 class="text-xs font-black text-slate-400 uppercase tracking-wider">3. ADDED MAGIC IDEAS (CHINESE):</h4>
+              <div class="bg-white rounded-xl p-3 border-2 border-slate-800 font-mono text-xs text-slate-700 leading-relaxed min-h-[50px] break-words" id="draft-magic-chinese">
+                尚無附加魔法配件。
+              </div>
+            </div>
+
+            <!-- Proceed Button -->
+            <button onclick="goToPage3()" class="w-full bg-[#a855f7] hover:bg-[#9333ea] text-white font-black py-4 px-4 rounded-xl neo-border neo-shadow neo-button-hover flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer mt-4">
+              Proceed to Summon Portal / 前往終極優化與召喚 👉
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- PAGE 3: SUMMON PORTAL & AI GENERATOR -->
+    <div id="page-3" class="w-full hidden">
+      <!-- Top Steps Indicator -->
+      <div class="flex justify-between items-center mb-6 max-w-lg mx-auto">
+        <button onclick="backToPage2()" class="flex items-center gap-2 bg-white text-slate-600 px-4 py-1.5 rounded-full border border-slate-300 text-xs font-bold hover:bg-slate-50 transition-all cursor-pointer">
+          👈 Back / 調整附加點子
+        </button>
+        <div class="h-0.5 bg-purple-300 flex-grow mx-3 border-t-2 border-dashed border-purple-400"></div>
+        <div class="flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full neo-border text-xs font-black">
+          <span>3</span> Summoning Circle / 魔法召喚陣
+        </div>
+      </div>
+
+      <h2 class="text-2xl md:text-3xl font-black text-center mb-6">Welcome to the Summoning Portal / <span class="text-purple-600">靈魂召喚大廳</span></h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Combined Final Spell -->
+        <div class="md:col-span-6 bg-white neo-border neo-shadow rounded-2xl p-6 space-y-5">
+          <div class="border-b-2 border-slate-800 pb-2 flex items-center justify-between">
+            <h3 class="font-black text-slate-800 text-lg">✨ Final Spell Code / 終極靈魂咒語</h3>
+            <span class="text-xs bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-md neo-border">Perfected</span>
+          </div>
+
+          <!-- Compiled Prompt Box -->
+          <div class="bg-slate-50 rounded-xl p-4 border-2 border-slate-800 font-mono text-sm leading-relaxed text-slate-700 relative">
+            <span class="absolute top-2 right-2 text-[9px] font-sans font-bold text-slate-400">FINAL CODE</span>
+            <p id="final-prompt-text" class="italic pt-2 pr-6 select-text break-words">
+              Compiling spell...
+            </p>
+          </div>
+
+          <!-- 一鍵複製按鈕 -->
+          <button onclick="copyPrompt()" class="w-full bg-[#10b981] hover:bg-[#059669] text-white font-black py-4 px-4 rounded-xl neo-border neo-shadow-green neo-button-hover flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+            📋 COPY SPELL CODE / 一鍵複製終極咒語
+          </button>
+          <p id="copy-toast" class="text-center text-xs font-bold text-emerald-600 h-4 opacity-0 transition-opacity duration-300">咒語複製成功！快去生成你的魔法形象吧！✨</p>
+
+          <div class="bg-amber-50 border-2 border-slate-800 rounded-xl p-5 space-y-2">
+            <h4 class="font-black text-amber-900 text-sm">💡 轉化師手記 (How to Use)：</h4>
+            <ol class="text-xs text-amber-900 space-y-2.5 list-decimal list-inside leading-relaxed">
+              <li>點擊上方綠色按鈕 <b>複製</b> 你調配出來的靈魂咒語。</li>
+              <li>前往任何 AI 生圖平台（例如 <b>Bing Image Creator</b>、<b>Leonardo.ai</b> 或 <b>Midjourney</b>）。</li>
+              <li>直接將密碼貼上並按下發送，即可見證奇蹟誕生！</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Image Summoning Room -->
+        <div class="md:col-span-6 bg-white neo-border neo-shadow-purple rounded-2xl p-6 space-y-6">
+          <div class="border-b-2 border-slate-800 pb-2">
+            <h3 class="font-black text-slate-800 text-lg">🔮 Summoning Circle / 尋真魔法召喚陣</h3>
+          </div>
+
+          <!-- Magic Summoning Box (Image Placeholder / Loading / Show Image) -->
+          <div class="w-full aspect-square border-4 border-dashed border-slate-300 rounded-2xl bg-slate-50 flex flex-col items-center justify-center p-4 relative overflow-hidden" id="summon-frame">
+            <!-- Canvas Badge Generator backup (隱藏或呈現，極速下載) -->
+            <canvas id="fallback-canvas" class="hidden w-full h-full object-contain rounded-xl"></canvas>
+            
+            <!-- Real generated Image container -->
+            <img id="generated-image" class="hidden w-full h-full object-cover rounded-xl border-2 border-slate-800 shadow-md" alt="Your Spirit Character">
+
+            <!-- Initial state -->
+            <div id="summon-initial" class="text-center space-y-4">
+              <span class="text-6xl animate-bounce inline-block">🔮</span>
+              <p class="text-sm font-black text-slate-600">魔法召喚陣已準備就緒...</p>
+              <p class="text-xs text-slate-400 max-w-xs mx-auto">點擊下方按鈕引導星空魔力，AI 將會現場為您描繪專屬的魔法投影！</p>
+            </div>
+
+            <!-- Loading cast state -->
+            <div id="summon-loading" class="hidden text-center space-y-4">
+              <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+                <div class="absolute inset-2 border-4 border-dashed border-emerald-500 rounded-full animate-reverse-spin"></div>
+                <span class="absolute inset-0 flex items-center justify-center text-3xl">🧙‍♂️</span>
+              </div>
+              <p class="text-base font-black text-purple-700 animate-pulse" id="loading-step-text">連線至靈魂星系中...</p>
+              <div class="w-48 bg-slate-200 h-2 rounded-full mx-auto overflow-hidden border border-slate-800">
+                <div id="loading-progress-bar" class="bg-purple-600 h-full w-[10%] transition-all duration-500"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summon buttons -->
+          <div class="space-y-3" id="summon-controls">
+            <button onclick="castSummoningSpell()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-4 rounded-xl neo-border neo-shadow-sm neo-button-hover flex items-center justify-center gap-2 cursor-pointer">
+              ✨ CAST SUMMONING / 啟動儀式現場召喚
+            </button>
+            <button id="download-btn" onclick="downloadCharacter()" class="hidden w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3.5 rounded-xl neo-border neo-shadow-green neo-button-hover flex items-center justify-center gap-2 cursor-pointer">
+              💾 DOWNLOAD CHARACTER / 下載我的靈魂特質徽章
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full text-center py-5 border-t-3 border-[#1e293b] bg-white mt-12 px-4">
+    <p class="text-[10px] md:text-xs font-black text-slate-600 tracking-wider">
+      🔮 NAME SHAMAN © 2026 - PICTURING MYSELF PROMPT GENERATOR
+    </p>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 應用程式狀態管理
+    let state = {
+      name: '',
+      translation: '',      // 來自 Page 1 的中文外貌描述翻譯
+      selectedStyle: 'pixel', // 預設：像素風格
+      companion: { english: '', chinese: '', isCustom: false, id: '' },
+      accessory: { english: '', chinese: '', isCustom: false, id: '' },
+      effect: { english: '', chinese: '', isCustom: false, id: '' }
+    };
+
+    let inputTimers = { companion: null, accessory: null, effect: null };
+
+    // 跨裝置通用自訂 UI 提示 Banner (免除傳統 Alert)
+    function showNotification(message, type = 'warning') {
+      const toast = document.getElementById('custom-toast');
+      const msgText = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+
+      if (!toast || !msgText || !icon) return;
+
+      msgText.innerText = message;
+      
+      if (type === 'success') {
+        toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md bg-emerald-100 text-slate-900 px-4 py-3 rounded-xl neo-border neo-shadow-sm flex items-center justify-between gap-3 opacity-100 pointer-events-auto transition-all duration-300";
+        icon.innerText = "✨";
+      } else if (type === 'warning') {
+        toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md bg-rose-100 text-slate-900 px-4 py-3 rounded-xl neo-border neo-shadow-sm flex items-center justify-between gap-3 opacity-100 pointer-events-auto transition-all duration-300";
+        icon.innerText = "⚠️";
+      }
+
+      // 4 秒後自動關閉通知 banner
+      setTimeout(() => {
+        hideToast();
+      }, 4000);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('custom-toast');
+      if (toast) {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    // 1. 中英雙向轉換 (Page 1 基礎外貌)
+    async function translateChineseToEnglish() {
+      const nameInput = document.getElementById('student-name').value.trim();
+      const chineseDesc = document.getElementById('chinese-desc').value.trim();
+
+      if (!nameInput) {
+        showNotification('請先輸入你的英文名字！ (Please enter your name first!)', 'warning');
+        return;
+      }
+      if (!chineseDesc) {
+        showNotification('請先輸入對自己的中文描述！ (Please describe yourself first!)', 'warning');
+        return;
+      }
+
+      state.name = nameInput;
+
+      const translateBtn = document.getElementById('translate-btn');
+      const loadingEl = document.getElementById('translate-loading');
+      translateBtn.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+
+      try {
+        const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=${encodeURIComponent(chineseDesc)}`);
+        if (!response.ok) throw new Error('API連線異常');
+        
+        const data = await response.json();
+        let translatedText = data[0].map(item => item[0]).join('').trim();
+        translatedText = translatedText.replace(/^"|"$/g, ''); 
+        
+        state.translation = translatedText;
+
+        document.getElementById('english-desc-output').innerText = `"${translatedText}"`;
+        document.getElementById('translation-result-block').classList.remove('hidden');
+        document.getElementById('nav-to-page-2-block').classList.remove('hidden');
+
+        // 更新 Page 2 右側 Draft
+        document.getElementById('draft-base-translation').innerText = translatedText;
+
+        // 手機與 iPad 最佳體驗：平滑捲動到下一步
+        setTimeout(() => {
+          document.getElementById('nav-to-page-2-block').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 200);
+
+      } catch (error) {
+        console.error('Translation error:', error);
+        const fallbackText = `A stylish individual described as: "${chineseDesc}"`;
+        state.translation = fallbackText;
+        document.getElementById('english-desc-output').innerText = `[伺服器稍忙] "${fallbackText}"`;
+        document.getElementById('translation-result-block').classList.remove('hidden');
+        document.getElementById('nav-to-page-2-block').classList.remove('hidden');
+        document.getElementById('draft-base-translation').innerText = fallbackText;
+      } finally {
+        loadingEl.classList.add('hidden');
+        translateBtn.classList.remove('hidden');
+      }
+    }
+
+    // 2. 智慧 Debounce 自訂輸入翻譯器
+    function handleCustomInput(category, val) {
+      // 若開始輸入，清除所有按鈕選取
+      document.querySelectorAll(`[id^="idea-${category}"]`).forEach(btn => {
+        btn.classList.remove('border-slate-800', 'bg-purple-50');
+        btn.classList.add('border-slate-200', 'bg-white');
+      });
+
+      if (!val.trim()) {
+        state[category] = { english: '', chinese: '', isCustom: false, id: '' };
+        updateCompiledDraft();
+        return;
+      }
+
+      // 呈現動態預備字
+      state[category] = {
+        english: `[Translating custom ${getCategoryNameInChinese(category)}...]`,
+        chinese: `[自訂${getCategoryNameInChinese(category)}翻譯中...]`,
+        isCustom: true,
+        id: 'custom'
+      };
+      updateCompiledDraft();
+
+      clearTimeout(inputTimers[category]);
+      inputTimers[category] = setTimeout(async () => {
+        const rawText = val.trim();
+        const isEnglish = /^[A-Za-z0-9\s,.'"-]+$/.test(rawText);
+        let targetLang = isEnglish ? 'zh-TW' : 'en';
+
+        try {
+          const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(rawText)}`);
+          const data = await response.json();
+          const translated = data[0].map(item => item[0]).join('').trim().replace(/^"|"$/g, '');
+
+          let englishText = isEnglish ? rawText : translated;
+          let chineseText = isEnglish ? translated : rawText;
+
+          // 幫字句包裝文法前綴
+          let formattedEnglish = englishText;
+          let formattedChinese = chineseText;
+
+          if (category === 'companion') {
+            formattedEnglish = `accompanied by ${englishText.toLowerCase()}`;
+            formattedChinese = `身邊伴隨著 ${chineseText}`;
+          } else if (category === 'accessory') {
+            formattedEnglish = `holding ${englishText.toLowerCase()}`;
+            formattedChinese = `手中拿著 ${chineseText}`;
+          } else if (category === 'effect') {
+            formattedEnglish = `surrounded by ${englishText.toLowerCase()}`;
+            formattedChinese = `周圍環繞著 ${chineseText}`;
+          }
+
+          state[category] = {
+            english: formattedEnglish,
+            chinese: formattedChinese,
+            isCustom: true,
+            id: 'custom'
+          };
+          updateCompiledDraft();
+        } catch (err) {
+          console.error(err);
+          // 網路錯誤降級
+          state[category] = {
+            english: `${category === 'companion' ? 'accompanied by' : category === 'accessory' ? 'holding' : 'surrounded by'} ${rawText}`,
+            chinese: `${category === 'companion' ? '身邊有' : category === 'accessory' ? '手持' : '周圍有'} ${rawText}`,
+            isCustom: true,
+            id: 'custom'
+          };
+          updateCompiledDraft();
+        }
+      }, 800);
+    }
+
+    function getCategoryNameInChinese(category) {
+      if (category === 'companion') return '守護萌寵';
+      if (category === 'accessory') return '手持道具';
+      if (category === 'effect') return '魔法氣場';
+      return '';
+    }
+
+    // 3. 按鈕單選切換 & Toggle 控制
+    function toggleButtonOption(category, englishText, chineseText, elementId) {
+      // 若點選標準按鈕，清空同類別自訂輸入框
+      const customInput = document.getElementById(`custom-${category}`);
+      if (customInput) customInput.value = "";
+
+      const isAlreadySelected = state[category] && state[category].id === elementId;
+
+      // 重置此類別按鈕的高亮狀態
+      document.querySelectorAll(`[id^="idea-${category}"]`).forEach(btn => {
+        btn.classList.remove('border-slate-800', 'bg-purple-50');
+        btn.classList.add('border-slate-200', 'bg-white');
+      });
+
+      if (isAlreadySelected) {
+        state[category] = { english: '', chinese: '', isCustom: false, id: '' };
+      } else {
+        state[category] = { english: englishText, chinese: chineseText, isCustom: false, id: elementId };
+        const activeBtn = document.getElementById(elementId);
+        if (activeBtn) {
+          activeBtn.classList.remove('border-slate-200', 'bg-white');
+          activeBtn.classList.add('border-slate-800', 'bg-purple-50');
+        }
+      }
+
+      updateCompiledDraft();
+    }
+
+    // 4. 繪圖風格卡選取
+    function selectStyle(styleId) {
+      state.selectedStyle = styleId;
+
+      document.querySelectorAll('.style-card').forEach(btn => {
+        btn.className = "style-card text-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 font-black text-xs cursor-pointer";
+      });
+
+      const selectedBtn = document.getElementById(`style-${styleId}`);
+      if (selectedBtn) {
+        selectedBtn.className = "style-card text-center p-3 rounded-lg border-2 border-slate-800 bg-purple-50 font-black text-xs cursor-pointer";
+      }
+
+      updateCompiledDraft();
+    }
+
+    // 5. 更新動態咒語草稿看板 (Compiled Draft Real-time updates)
+    function updateCompiledDraft() {
+      let englishIdeas = [];
+      let chineseIdeas = [];
+
+      // 檢查守護獸
+      if (state.companion.english) {
+        englishIdeas.push(state.companion.english);
+        chineseIdeas.push(state.companion.chinese);
+      }
+      // 檢查手持道具
+      if (state.accessory.english) {
+        englishIdeas.push(state.accessory.english);
+        chineseIdeas.push(state.accessory.chinese);
+      }
+      // 檢查氣場與星光
+      if (state.effect.english) {
+        englishIdeas.push(state.effect.english);
+        chineseIdeas.push(state.effect.chinese);
+      }
+
+      // 渲染至草稿面板
+      document.getElementById('draft-magic-english').innerText = englishIdeas.length > 0 
+        ? englishIdeas.join(', ') 
+        : "No added companion, accessory or effect yet.";
+
+      document.getElementById('draft-magic-chinese').innerText = chineseIdeas.length > 0 
+        ? chineseIdeas.join('，') 
+        : "尚無附加魔法配件。";
+    }
+
+    // 6. 靈魂編譯器 (產出大師級終極 Prompt)
+    function compileFinalPrompt() {
+      const stylePrefixes = {
+        pixel: 'Pixel art of',
+        anime: 'Anime illustration of',
+        chibi: 'Cute 3D chibi character of',
+        watercolor: 'Watercolor painting of'
+      };
+
+      const styleSuffixes = {
+        pixel: '8-bit pixel art, vibrant color palette, retro game aesthetic, sharp pixels, perfect pixel grids',
+        anime: 'detailed anime key visual, colorful, gorgeous volumetric lighting, high quality anime aesthetic, 4k',
+        chibi: '3D render, clay model style, soft warm lighting, adorable toy photography aesthetic, octane render, cozy design, ultra fine details',
+        watercolor: 'delicate ink lines, soft watercolor wash texture, gorgeous paper grain background, elegant and soft color palette, hand-painted artwork'
+      };
+
+      const namePart = state.name ? `named ${state.name.toUpperCase()}` : 'a student';
+      let baseDesc = state.translation || 'who has a mystical aura';
+      if (baseDesc.endsWith('.')) { baseDesc = baseDesc.slice(0, -1); }
+
+      let parts = [];
+      
+      // 1. 前綴與名字
+      const prefix = stylePrefixes[state.selectedStyle] || 'An illustration of';
+      parts.push(`${prefix} ${namePart}`);
+      
+      // 2. 基本外貌描述
+      parts.push(baseDesc);
+
+      // 3. 守護獸
+      if (state.companion.english) parts.push(state.companion.english);
+      // 4. 道具
+      if (state.accessory.english) parts.push(state.accessory.english);
+      // 5. 氣場
+      if (state.effect.english) parts.push(state.effect.english);
+
+      // 6. 風格後綴
+      const suffix = styleSuffixes[state.selectedStyle];
+      if (suffix) parts.push(suffix);
+
+      return parts.join(', ') + '.';
+    }
+
+    // 分頁流暢切換
+    function goToPage2() {
+      document.getElementById('page-1').classList.add('hidden');
+      document.getElementById('page-2').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateCompiledDraft();
+    }
+
+    function backToPage1() {
+      document.getElementById('page-2').classList.add('hidden');
+      document.getElementById('page-1').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToPage3() {
+      document.getElementById('page-2').classList.add('hidden');
+      document.getElementById('page-3').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // 更新第三頁的最終咒語文字
+      const finalPrompt = compileFinalPrompt();
+      document.getElementById('final-prompt-text').innerText = finalPrompt;
+
+      // 每次進入重置召喚陣外觀
+      document.getElementById('summon-initial').classList.remove('hidden');
+      document.getElementById('summon-loading').classList.add('hidden');
+      document.getElementById('generated-image').classList.add('hidden');
+      document.getElementById('fallback-canvas').classList.add('hidden');
+      document.getElementById('download-btn').classList.add('hidden');
+    }
+
+    function backToPage2() {
+      document.getElementById('page-3').classList.add('hidden');
+      document.getElementById('page-2').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 7. 全裝置相容一鍵複製
+    function copyPrompt() {
+      const promptText = document.getElementById('final-prompt-text').innerText;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(promptText)
+          .then(handleCopySuccess)
+          .catch(() => fallbackCopy(promptText));
+      } else {
+        fallbackCopy(promptText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      textArea.style.opacity = "0";
+      
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      const range = document.createRange();
+      range.selectNodeContents(textArea);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      textArea.setSelectionRange(0, 999999);
+
+      try {
+        const success = document.execCommand('copy');
+        if (success) {
+          handleCopySuccess();
+        } else {
+          showNotification('複製失敗，請長按文字框手動複製！', 'warning');
+        }
+      } catch (err) {
+        console.error('Fallback copy fail:', err);
+        showNotification('複製失敗，請長按文字框手動複製！', 'warning');
+      }
+      
+      document.body.removeChild(textArea);
+    }
+
+    function handleCopySuccess() {
+      const toast = document.getElementById('copy-toast');
+      if (toast) {
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 2500);
+      }
+      showNotification('咒語複製成功！快去生成你的魔法形象吧！✨', 'success');
+    }
+
+    // 8. 靈魂魔法真實召喚儀式 (Real API + Dynamic Canvas Fallback)
+    async function castSummoningSpell() {
+      const promptText = compileFinalPrompt();
+      
+      const initialView = document.getElementById('summon-initial');
+      const loadingView = document.getElementById('summon-loading');
+      const imgView = document.getElementById('generated-image');
+      const canvasView = document.getElementById('fallback-canvas');
+      const stepText = document.getElementById('loading-step-text');
+      const progressBar = document.getElementById('loading-progress-bar');
+      const downloadBtn = document.getElementById('download-btn');
+
+      initialView.classList.add('hidden');
+      imgView.classList.add('hidden');
+      canvasView.classList.add('hidden');
+      downloadBtn.classList.add('hidden');
+      loadingView.classList.remove('hidden');
+
+      // 魔法分步加载動畫
+      const steps = [
+        { text: "連線至靈魂星系中...", progress: "20%" },
+        { text: "召喚陣注入元素能量...", progress: "40%" },
+        { text: "正在為靈魂密碼刻印星斑...", progress: "65%" },
+        { text: "凝聚魔力中，召喚陣發光中...", progress: "85%" },
+        { text: "正在著色物質外貌...", progress: "95%" }
+      ];
+
+      let stepIdx = 0;
+      const progressInterval = setInterval(() => {
+        if (stepIdx < steps.length) {
+          stepText.innerText = steps[stepIdx].text;
+          progressBar.style.width = steps[stepIdx].progress;
+          stepIdx++;
+        }
+      }, 900);
+
+      // 串接 Google Imagen 4.0 繪圖 API (含 5 次指數退避重試邏輯)
+      try {
+        const apiKey = ""; // Canvas 環境會於執行期自動綁定 API Key
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+        
+        const payload = {
+          instances: [ { prompt: promptText } ],
+          parameters: { sampleCount: 1, aspectRatio: "1:1" }
+        };
+
+        let result = null;
+        let delay = 1000;
+
+        for (let i = 0; i < 5; i++) {
+          try {
+            const response = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+            result = await response.json();
+            if (result.predictions && result.predictions[0] && result.predictions[0].bytesBase64Encoded) {
+              break;
+            } else {
+              throw new Error("Invalid format");
+            }
+          } catch (e) {
+            if (i === 4) throw e; // 到達最大重試次數，向外拋出異常
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+          }
+        }
+
+        clearInterval(progressInterval);
+        
+        // 生成成功：顯示實體 AI 生圖結果
+        const imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+        imgView.src = imageUrl;
+        imgView.classList.remove('hidden');
+        loadingView.classList.add('hidden');
+        showNotification('召喚大成功！你的魔法投影已降臨！✨', 'success');
+
+        // 提供下載功能
+        downloadBtn.onclick = () => {
+          const a = document.createElement('a');
+          a.href = imageUrl;
+          a.download = `${state.name || 'Shaman'}_spirit_character.png`;
+          a.click();
+        };
+        downloadBtn.classList.remove('hidden');
+
+      } catch (err) {
+        console.warn("Imagen generation failed, falling back to beautiful Custom Canvas badge...", err);
+        clearInterval(progressInterval);
+
+        // 退路機制：呼叫尋真師自訂 Canvas 徽章繪製器
+        setTimeout(() => {
+          loadingView.classList.add('hidden');
+          canvasView.classList.remove('hidden');
+
+          drawBeautifulFallbackBadge(
+            canvasView, 
+            state.name || "Wizard", 
+            state.selectedStyle,
+            state.companion.chinese || state.companion.english,
+            state.accessory.chinese || state.accessory.english,
+            state.effect.chinese || state.effect.english
+          );
+
+          showNotification('AI 伺服器能量調整中。尋真師為您手繪製作了靈魂特質徽章！', 'success');
+
+          // 下載徽章圖片
+          downloadBtn.onclick = () => {
+            const a = document.createElement('a');
+            a.href = canvasView.toDataURL('image/png');
+            a.download = `${state.name || 'Shaman'}_spirit_badge.png`;
+            a.click();
+          };
+          downloadBtn.classList.remove('hidden');
+        }, 500);
+      }
+    }
+
+    // 9. 尋真師手繪畫布 (Canvas Badge Generator - 完美的雙重保險技術)
+    function drawBeautifulFallbackBadge(canvas, name, style, companion, accessory, effect) {
+      const ctx = canvas.getContext('2d');
+      canvas.width = 600;
+      canvas.height = 600;
+
+      // 乾淨簡約底色
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 600, 600);
+
+      // 繪製背景點狀網格
+      ctx.fillStyle = "#cbd5e1";
+      for (let x = 15; x < 600; x += 20) {
+        for (let y = 15; y < 600; y += 20) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 根據選擇的風格決定主色調
+      let primaryColor = "#a855f7"; // purple
+      let styleLabel = "MAGICAL SHAMAN";
+      if (style === 'pixel') {
+        primaryColor = "#f43f5e"; // rose
+        styleLabel = "👾 PIXEL APPRENTICE";
+      } else if (style === 'anime') {
+        primaryColor = "#3b82f6"; // blue
+        styleLabel = "✨ ANIME MAGE";
+      } else if (style === 'chibi') {
+        primaryColor = "#eab308"; // amber
+        styleLabel = "🧸 3D CHIBI SPIRIT";
+      } else if (style === 'watercolor') {
+        primaryColor = "#10b981"; // emerald
+        styleLabel = "🎨 WATERCOLOR DRUID";
+      }
+
+      // 繪製新野獸派標誌外框與雙重黑粗線陰影
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(35, 35, 540, 540); // 陰影底盤
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 6;
+      ctx.fillRect(25, 25, 540, 540);
+      ctx.strokeRect(25, 25, 540, 540);
+
+      // 頂部彩色名字條
+      ctx.fillStyle = primaryColor;
+      ctx.fillRect(45, 45, 500, 110);
+      ctx.strokeRect(45, 45, 500, 110);
+
+      // 寫上名字與稱號
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 36px 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(name.toUpperCase(), 295, 105);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 12px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(styleLabel, 295, 135);
+
+      // 中間魔法圓環繪製
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.arc(295, 320, 95, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 印上使用者大寫首字母
+      ctx.fillStyle = primaryColor;
+      ctx.font = "900 100px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(name.charAt(0).toUpperCase(), 295, 355);
+
+      // 下半部裝飾：守護資訊條
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 13px 'Noto Sans TC', sans-serif";
+      ctx.textAlign = "center";
+
+      let infoText = "SHAMAN LICENSED MEMORANDUM";
+      if (companion) {
+        infoText = `伴隨: ${companion.replace('with a ', '').replace('身邊浮現', '').substring(0, 15)}`;
+      } else if (accessory) {
+        infoText = `手持: ${accessory.replace('holding a ', '').replace('手中抱著', '').substring(0, 15)}`;
+      }
+
+      ctx.fillStyle = "#fefdf5";
+      ctx.fillRect(80, 445, 430, 45);
+      ctx.strokeRect(80, 445, 430, 45);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(infoText, 295, 473);
+
+      // 底部黑框條
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(45, 510, 500, 40);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 13px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("NAME SHAMAN CERTIFICATE OF SOUL", 295, 535);
+    }
+  </script>
+</body>
+</html>
